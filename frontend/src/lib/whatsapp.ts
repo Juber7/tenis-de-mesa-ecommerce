@@ -1,5 +1,9 @@
 import type { CartItem } from "@/types/product";
-import { money } from "./utils";
+import { money as storeMoney } from "./utils";
+// The message names the currency in full ("US$") so the merchant never
+// reads a bare "$" as another country's dollar.
+const money = (amount: number, currency: string, minorUnit: number) =>
+  (currency === "USD" ? "US" : "") + storeMoney(amount, currency, minorUnit);
 import { absoluteUrl } from "./site";
 export function cartTotal(items: CartItem[]): number {
   if (!items.length) throw new Error("El carrito está vacío.");
