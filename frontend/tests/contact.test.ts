@@ -18,7 +18,7 @@ test("saludo usa la hora de Nicaragua y codifica el mensaje en WhatsApp", () => 
   assert.equal(url.searchParams.get("text"), contactMessage(now));
 });
 test("precios conservan unidades menores y usan el prefijo de la moneda", () => {
-  assert.equal(money(45000), "US$ 450.00");
+  assert.equal(money(45000), "$ 450.00");
   assert.equal(money(123456789, "NIO", 2), "C$ 1,234,567.89");
-  assert.equal(money(45000, "USD", 2), "US$ 450.00");
+  assert.equal(money(45000, "USD", 2), "$ 450.00");
 });

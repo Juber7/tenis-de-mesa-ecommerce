@@ -43,8 +43,8 @@ test("checkout usa precios del servidor en dólares", async () => {
   assert.equal(body.total, 4898);
   assert.match(body.reference, /^P-\d{6}-/);
   const text = new URL(body.url).searchParams.get("text")!;
-  assert.match(text, /Precio unitario: US\$\s24\.49/);
-  assert.match(text, /Total Calculado: US\$\s48\.98/);
+  assert.match(text, /Precio unitario: \$\s24\.49/);
+  assert.match(text, /Total Calculado: \$\s48\.98/);
   assert.doesNotMatch(text, /Tipo de cambio/);
   assert.ok(text.includes(body.reference));
   assert.equal(res.headers.get("cache-control"), "no-store");

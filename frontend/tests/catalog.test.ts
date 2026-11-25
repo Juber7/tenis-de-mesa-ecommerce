@@ -23,7 +23,7 @@ test("convierte dólares a centavos y detecta ofertas", () => {
   assert.equal(p.currency, "USD");
   assert.equal(p.maxQuantity, 5);
   assert.deepEqual(p.categories, [{ name: "Raquetas", slug: "paletas" }]);
-  assert.equal(money(p.price, p.currency, p.minorUnit), "US$ 129.95");
+  assert.equal(money(p.price, p.currency, p.minorUnit), "$ 129.95");
 });
 test("usa la primera foto como principal y conserva la galería", () => {
   const p = normalizeProduct(raw);

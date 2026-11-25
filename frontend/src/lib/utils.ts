@@ -4,7 +4,7 @@ export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 // Prefixes are fixed because browser and server locale data can disagree on
 // currency symbols (for example "$" or "US$"); a no-break space keeps "C$"
 // attached to the amount.
-const PREFIX: Record<string, string> = { NIO: "C$ ", USD: "US$ " };
+const PREFIX: Record<string, string> = { NIO: "C$ ", USD: "$ " };
 export const money = (amount: number, currency = "USD", minorUnit = 2) => {
   if (PREFIX[currency]) {
     return `${PREFIX[currency]}${new Intl.NumberFormat("en-US", {
