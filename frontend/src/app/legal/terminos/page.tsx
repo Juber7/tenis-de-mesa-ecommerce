@@ -5,7 +5,7 @@ const path = "/legal/terminos";
 export const metadata = legalMetadata(
   path,
   "Términos y condiciones",
-  "Condiciones de uso de la tienda: precios en córdobas, procedimiento de pedido por WhatsApp, confirmación de la compra, pagos, entregas, garantías y reclamos.",
+  "Condiciones de uso de la tienda: precios en dólares, procedimiento de pedido por WhatsApp, confirmación de la compra, pagos, entregas, garantías y reclamos.",
 );
 
 export default function TermsPage() {
@@ -45,20 +45,9 @@ export default function TermsPage() {
       <h2 id="precios">3. Precios y moneda</h2>
       <ul>
         <li>
-          Los precios se publican en <strong>córdobas (C$)</strong>. Cada
-          producto tiene un precio base en dólares estadounidenses que se
-          convierte con el tipo de cambio oficial que publica el Banco Central
-          de Nicaragua (BCN) para el día en curso.
-        </li>
-        <li>
-          La conversión se actualiza automáticamente cada día, de modo que el
-          precio en córdobas puede variar de un día a otro si cambia el tipo
-          de cambio oficial. El tipo de cambio aplicado se muestra en la ficha
-          del producto, en el carrito y en el mensaje del pedido.
-        </li>
-        <li>
-          Si se acuerda el pago en dólares, se usa el mismo tipo de cambio del
-          pedido.
+          Los precios se publican en{" "}
+          <strong>dólares estadounidenses (US$)</strong>, con impuestos
+          incluidos.
         </li>
         <li>
           El costo de envío, cuando corresponde, se informa por separado antes

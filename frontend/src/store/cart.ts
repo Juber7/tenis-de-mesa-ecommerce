@@ -74,8 +74,8 @@ export const useCart = create<Cart>()(
         }),
     }),
     {
-      // v5: prices in córdobas; carts saved with dollar prices are discarded.
-      name: "tenis-cart-v5",
+      // v6: prices in dollars; carts saved with córdoba prices are discarded.
+      name: "tenis-cart-v6",
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ items: s.items }),

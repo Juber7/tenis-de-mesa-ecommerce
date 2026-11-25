@@ -37,7 +37,7 @@ export const product = defineType({
       name: "price",
       title: "Precio (US$)",
       description:
-        "Precio final en dólares, con impuestos incluidos. Ejemplo: 24.49. La tienda lo muestra en córdobas con el tipo de cambio oficial del BCN del día.",
+        "Precio final en dólares, con impuestos incluidos. Ejemplo: 24.49.",
       type: "number",
       validation: (rule) => rule.required().min(0).precision(2),
     }),
@@ -45,7 +45,7 @@ export const product = defineType({
       name: "salePrice",
       title: "Precio de oferta (US$)",
       description:
-        "Opcional, en dólares. Si se llena, el producto aparece en ofertas con este precio (convertido a córdobas en la tienda).",
+        "Opcional, en dólares. Si se llena, el producto aparece en ofertas con este precio.",
       type: "number",
       validation: (rule) =>
         rule

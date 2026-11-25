@@ -20,8 +20,8 @@ export async function generateMetadata({
   const canonical = category ? `/tienda?categoria=${category.value}` : "/tienda";
   const title = category ? `${category.search} en Managua` : "Tienda de ping pong y tenis de mesa en Managua";
   const description = category
-    ? `${category.search} (tenis de mesa) en Managua, Nicaragua. Consulta precios en córdobas y haz tu pedido por WhatsApp; entrega en Managua y envíos al resto del país.`
-    : "Catálogo de ping pong y tenis de mesa en Managua, Nicaragua: raquetas, gomas, pelotas de ping pong, fundas y accesorios. Precios en córdobas y pedido por WhatsApp.";
+    ? `${category.search} (tenis de mesa) en Managua, Nicaragua. Consulta precios en dólares y haz tu pedido por WhatsApp; entrega en Managua y envíos al resto del país.`
+    : "Catálogo de ping pong y tenis de mesa en Managua, Nicaragua: raquetas, gomas, pelotas de ping pong, fundas y accesorios. Precios en dólares y pedido por WhatsApp.";
   return {
     title,
     description,

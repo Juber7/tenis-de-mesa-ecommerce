@@ -7,7 +7,7 @@ import { OG_BASE } from "@/lib/site";
 const path = "/nosotros";
 const title = "Tienda de ping pong en Managua";
 const description =
-  "Tienda de tenis de mesa (ping pong) en Managua, Nicaragua: raquetas, gomas, pelotas de ping pong, pega, fundas, robots y accesorios, con precios en córdobas.";
+  "Tienda de tenis de mesa (ping pong) en Managua, Nicaragua: raquetas, gomas, pelotas de ping pong, pega, fundas, robots y accesorios, con precios en dólares.";
 
 // The canonical URL is the home page: search engines are told to show the
 // home page for this text instead of listing /nosotros as a result.
@@ -24,7 +24,7 @@ export default function AboutPage() {
       path={path}
       kicker="TENIS DE MESA · MANAGUA, NICARAGUA"
       title={title}
-      lead="Somos una tienda de tenis de mesa (ping pong) en Managua, Nicaragua. Aquí encuentras raquetas, gomas, pelotas de ping pong, pega, fundas, robots de entrenamiento y accesorios, con precios en córdobas."
+      lead="Somos una tienda de tenis de mesa (ping pong) en Managua, Nicaragua. Aquí encuentras raquetas, gomas, pelotas de ping pong, pega, fundas, robots de entrenamiento y accesorios, con precios en dólares."
     >
       <h2 id="como-comprar">Cómo comprar</h2>
       <p>

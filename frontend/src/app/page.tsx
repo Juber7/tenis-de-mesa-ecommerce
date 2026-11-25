@@ -30,7 +30,7 @@ const storeLd = {
   logo: absoluteUrl("/logo.png"),
   image: absoluteUrl("/social-preview.png"),
   telephone: `+${CONTACT_NUMBER}`,
-  currenciesAccepted: "NIO",
+  currenciesAccepted: "USD",
   address: {
     "@type": "PostalAddress",
     addressLocality: BUSINESS.city,

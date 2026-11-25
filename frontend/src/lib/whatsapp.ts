@@ -1,6 +1,5 @@
 import type { CartItem } from "@/types/product";
 import { money } from "./utils";
-import { describeRate } from "./exchange-rate";
 import { absoluteUrl } from "./site";
 export function cartTotal(items: CartItem[]): number {
   if (!items.length) throw new Error("El carrito está vacío.");
@@ -23,7 +22,6 @@ export function cartTotal(items: CartItem[]): number {
 }
 export function whatsappMessage(items: CartItem[], reference?: string): string {
   const total = cartTotal(items);
-  const fx = items[0].product.fx;
   const lines = items.map(({ product: p, quantity }) => {
     return [
       p.name.replace(/[\r\n]+/g, " "),
@@ -40,8 +38,6 @@ export function whatsappMessage(items: CartItem[], reference?: string): string {
     ...lines,
     [
       `Total Calculado: ${money(total, items[0].product.currency, items[0].product.minorUnit)}`,
-      // The merchant can check the córdoba amounts against the dollar prices.
-      ...(fx ? [`Tipo de cambio: ${describeRate(fx)}`] : []),
     ].join("\n"),
   ].join("\n\n");
 }
