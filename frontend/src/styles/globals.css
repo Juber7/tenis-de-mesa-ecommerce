@@ -77,16 +77,6 @@ body {
   background: #a9cfff;
   color: #0a1f44;
 }
-.footer-contact-banner::before {
-  content: "";
-  position: absolute;
-  right: 112px;
-  bottom: -138px;
-  width: 290px;
-  height: 290px;
-  border-radius: 50%;
-  background: #1e4bff;
-}
 .footer-contact-layout {
   position: relative;
   z-index: 1;
@@ -180,12 +170,6 @@ body {
   }
 }
 @media (max-width: 767px) {
-  .footer-contact-banner::before {
-    right: -74px;
-    bottom: -104px;
-    width: 220px;
-    height: 220px;
-  }
   .footer-contact-layout {
     display: flex;
     min-height: 0;

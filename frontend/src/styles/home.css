@@ -208,3 +208,67 @@ body:has(.home-page) .footer-contact-banner { display: none; }
   .home-hero-copy .poster-action { min-height: 56px; font-size: 24px; }
   .home-contact .poster-action { gap: 12px; padding-inline: 16px; font-size: 17px; }
 }
+
+/*
+ * Desktop hero: one proportional poster. --u is one "design pixel" of the
+ * original 650px-tall composition, sized from whichever runs out first: the
+ * viewport height (the poster fills ~88% of it) or the width beside the rail.
+ * Title, button, cards and background all use it, so they keep their
+ * proportions on every screen. --hero-shift centers the poster vertically and
+ * moves the background with it.
+ */
+@media (min-width: 1024px) {
+  .home-hero {
+    --u: min(calc(100svh / 740), calc((100vw - 64px) / 1400));
+    --hero-shift: calc((100svh - 650 * var(--u)) / 2);
+    display: flex;
+    min-height: max(100svh, calc(650 * var(--u)));
+    align-items: center;
+  }
+  .home-page .home-hero-inner {
+    width: 100%;
+    max-width: calc(1320 * var(--u));
+    height: calc(650 * var(--u));
+    min-height: 0;
+    padding-inline: calc(40 * var(--u));
+  }
+
+  .home-hero-copy { padding-top: calc(52 * var(--u)); }
+  .home-hero-copy h1 { max-width: calc(680 * var(--u)); font-size: calc(112 * var(--u)); }
+  .home-hero-label { margin-top: calc(19 * var(--u)); padding: calc(9 * var(--u)) calc(15 * var(--u)); font-size: calc(17 * var(--u)); }
+  .home-hero-copy .poster-action {
+    gap: calc(18 * var(--u));
+    min-height: calc(64 * var(--u));
+    margin-top: calc(91 * var(--u));
+    padding: calc(10 * var(--u)) calc(22 * var(--u));
+    box-shadow: calc(7 * var(--u)) calc(7 * var(--u)) 0 var(--poster-ink);
+    font-size: calc(29 * var(--u));
+  }
+
+  .home-hero-cards { width: calc(650 * var(--u)); height: calc(590 * var(--u)); }
+  .hero-product-card { padding: calc(10 * var(--u)); border-radius: calc(28 * var(--u)); }
+  .hero-product-art { border-radius: calc(20 * var(--u)); }
+  .hero-product-card > span { padding: calc(9 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)); font-size: calc(17 * var(--u)); }
+  .hero-product-card > span svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+  .hero-card-racket { top: calc(160 * var(--u)); width: calc(245 * var(--u)); height: calc(300 * var(--u)); }
+  .hero-card-rubbers { top: calc(68 * var(--u)); width: calc(225 * var(--u)); height: calc(255 * var(--u)); }
+  .hero-card-balls { top: calc(300 * var(--u)); width: calc(225 * var(--u)); height: calc(245 * var(--u)); }
+
+  .home-hero-band { top: calc(345 * var(--u) + var(--hero-shift)); height: calc(124 * var(--u)); }
+  .home-hero-stripe { top: calc(476 * var(--u) + var(--hero-shift)); height: calc(6 * var(--u)); }
+  .home-hero-halftone {
+    top: calc(255 * var(--u) + var(--hero-shift));
+    right: calc(225 * var(--u));
+    width: calc(300 * var(--u));
+    height: calc(310 * var(--u));
+    background-image: radial-gradient(var(--poster-ink) calc(1.6 * var(--u)), transparent calc(1.8 * var(--u)));
+    background-size: calc(9 * var(--u)) calc(9 * var(--u));
+  }
+  /* The disc keeps bleeding off the top edge, growing with the extra height. */
+  .home-hero-disc {
+    top: calc(-130 * var(--u));
+    right: calc(-92 * var(--u) - var(--hero-shift) * .4);
+    width: calc(630 * var(--u) + var(--hero-shift) * 1.4);
+    height: calc(630 * var(--u) + var(--hero-shift) * 1.4);
+  }
+}

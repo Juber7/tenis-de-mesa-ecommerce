@@ -81,7 +81,9 @@ html[data-comic-jump] main { visibility: hidden; }
   .comic-frame { --gutter: 8px; --slant: 20px; box-shadow: 6px 6px 0 var(--poster-accent); }
   /* The next panel peeks in, so it reads as something to swipe. */
   .comic-panel { flex-basis: 84%; height: 410px; }
-  .comic-link { padding: 66px 34px 0; }
+  /* Less side padding and a wider photo, so it matches the desktop size (~230px). */
+  .comic-link { padding: 64px 22px 0; }
+  .comic-photo { width: min(84%, 230px); }
   .comic-caption { top: 14px; left: 30px; font-size: 15px; }
   .comic-burst { top: 8px; right: 24px; width: 100px; height: 100px; }
   .comic-burst b { font-size: 22px; }
