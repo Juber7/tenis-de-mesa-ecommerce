@@ -93,12 +93,27 @@
   .commerce-title { font-size: clamp(50px, 14vw, 72px); }
   .shop-controls { padding: 14px; border-radius: 22px; box-shadow: 5px 5px 0 var(--commerce-ink); }
   .commerce-page .product-card { box-shadow: 3px 3px 0 #000; }
+  /* Shop: intro + filters must fit above the fixed bottom bar on small phones. */
+  .commerce-page:has(.shop-controls) .commerce-intro { padding-top: 20px; padding-bottom: 20px; }
+  .commerce-page:has(.shop-controls) .commerce-kicker { padding: 6px 10px; font-size: 12px; }
+  .commerce-page:has(.shop-controls) .commerce-title { margin-top: 12px; font-size: clamp(42px, 12vw, 56px); }
+  .commerce-page:has(.shop-controls) .commerce-subtitle { margin-top: 10px; font-size: 16px; }
+  .shop-filter-grid { gap: 12px; }
+  .shop-filter-grid .mt-2 { margin-top: 6px; }
+  .shop-controls label, .shop-controls [id$="-label"] { font-size: 13px; }
+  .shop-results-meta { margin-top: 28px; }
   .cart-title { margin-bottom: 28px; }
   .cart-page { padding-top: 18px; padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
   .cart-intro { margin-bottom: 28px; }
   .cart-intro::after { right: -88px; width: 205px; height: 205px; }
   .cart-list { max-height: min(56vh, 520px); padding: 14px; border-radius: 22px; box-shadow: 5px 5px 0 var(--commerce-ink); }
   .cart-summary { border-radius: 22px; box-shadow: 5px 5px 0 var(--commerce-ink); }
+}
+@media (max-width: 639px) {
+  /* Phones: Ofertas and Filtrar share the last row instead of taking one each. */
+  .shop-filter-grid { grid-template-columns: auto minmax(0, 1fr); }
+  .shop-filter-grid > * { grid-column: 1 / -1; }
+  .shop-filter-grid > .shop-filter-sale, .shop-filter-grid > .shop-filter-submit { grid-column: auto; }
 }
 @media (max-width: 1023px) {
   /* No bottom padding: the footer below reserves the space for the bottom bar. */

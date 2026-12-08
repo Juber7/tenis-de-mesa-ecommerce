@@ -78,7 +78,7 @@ export function ShopView({
             { value: "price-desc", label: "Precio: mayor a menor" },
           ]}
         />
-        <label className="flex min-h-12 items-center gap-2 rounded-xl px-2 text-sm">
+        <label className="shop-filter-sale flex min-h-12 items-center gap-2 rounded-xl px-2 text-sm">
           <input
             type="checkbox"
             key={String(sale)}
@@ -89,7 +89,7 @@ export function ShopView({
           />{" "}
           Ofertas
         </label>
-        <button className="sport-button flex min-h-12 items-center justify-center gap-3 rounded-xl bg-electric px-6 py-3 text-sm font-semibold text-white">
+        <button className="shop-filter-submit sport-button flex min-h-12 items-center justify-center gap-3 rounded-xl bg-electric px-6 py-3 text-sm font-semibold text-white">
           Filtrar
         </button>
       </SearchForm>
