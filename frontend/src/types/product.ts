@@ -1,5 +1,7 @@
 export type Product = {
   id: string;
+  /** Last edit in Sanity (ISO); feeds the sitemap's <lastmod>. */
+  updatedAt?: string;
   slug: string;
   name: string;
   description: string;

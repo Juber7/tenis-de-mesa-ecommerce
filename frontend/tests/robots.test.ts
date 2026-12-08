@@ -10,7 +10,7 @@ test("robots en producción HTTPS permite indexar y publica el sitemap", async (
   const result = robots();
   const rules = Array.isArray(result.rules) ? result.rules[0] : result.rules;
   assert.equal(rules.allow, "/");
-  assert.deepEqual(rules.disallow, ["/api/", "/carrito"]);
+  assert.deepEqual(rules.disallow, ["/api/"]);
   assert.equal(result.sitemap, "https://tenisdemesani.com/sitemap.xml");
 });
 

@@ -9,9 +9,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Searches, sorting and pagination stay crawlable so crawlers can read
-      // their `noindex, follow` tag; they are not indexed.
-      disallow: ["/api/", "/carrito"],
+      // The cart, searches, sorting and pagination stay crawlable so crawlers
+      // can read their `noindex, follow` tag: a page blocked here cannot be
+      // seen as noindex and may still be listed without its content.
+      disallow: ["/api/"],
     },
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,

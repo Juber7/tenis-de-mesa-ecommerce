@@ -5,12 +5,13 @@ import { filterProducts } from "./product-filters";
 
 const apiVersion = "2025-02-19";
 const productsQuery = `*[_type == "product" && defined(slug.current) && defined(price)] | order(_createdAt desc, name asc) {
-  _id, name, "slug": slug.current, price, salePrice, category, description,
+  _id, _updatedAt, name, "slug": slug.current, price, salePrice, category, description,
   inStock, maxQuantity, "images": images[defined(asset)]{ "url": asset->url, alt }
 }`;
 const amount = z.number().finite().nonnegative();
 const schema = z.object({
   _id: z.string().min(1),
+  _updatedAt: z.string().nullish(),
   name: z.string().min(1),
   slug: z.string().min(1),
   price: amount,
@@ -43,6 +44,7 @@ export function normalizeProduct(raw: unknown): Product {
   }));
   return {
     id: p._id,
+    updatedAt: p._updatedAt ?? undefined,
     slug: p.slug,
     name: p.name,
     description: p.description ?? "",

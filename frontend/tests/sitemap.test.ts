@@ -9,6 +9,7 @@ process.env.SANITY_PROJECT_ID = "test1";
 test("el sitemap es XML válido aunque las fotos lleven '&' en la URL", async (t) => {
   const product = {
     _id: "product-paleta",
+    _updatedAt: "2026-11-27T15:04:05Z",
     name: "Paleta",
     slug: "paleta",
     price: 150,
@@ -28,6 +29,12 @@ test("el sitemap es XML válido aunque las fotos lleven '&' en la URL", async (t
   const xml = resolveSitemap(await sitemap());
 
   assert.match(xml, /<loc>https:\/\/tenisdemesani\.com\/producto\/paleta<\/loc>/);
+  assert.match(
+    xml,
+    /producto\/paleta<\/loc>(?:(?!<\/url>)[\s\S])*<lastmod>2026-11-27T15:04:05Z<\/lastmod>/,
+    "el producto lleva la fecha de su última edición en Sanity",
+  );
+  assert.match(xml, /<loc>https:\/\/tenisdemesani\.com\/nosotros<\/loc>/);
   assert.match(xml, /foto\.png\?w=1200&amp;fit=max&amp;auto=format<\/image:loc>/);
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|apos;)/, "hay un '&' sin escapar");
 });

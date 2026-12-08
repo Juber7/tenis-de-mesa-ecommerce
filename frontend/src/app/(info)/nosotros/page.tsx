@@ -9,13 +9,11 @@ const title = "Tienda de ping pong en Managua";
 const description =
   "Tienda de tenis de mesa (ping pong) en Managua, Nicaragua: raquetas, gomas, pelotas de ping pong, pega, fundas, robots y accesorios, con precios en dólares.";
 
-// The canonical URL is the home page: search engines are told to show the
-// home page for this text instead of listing /nosotros as a result.
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/" },
-  openGraph: { ...OG_BASE, title, description, url: "/" },
+  alternates: { canonical: path },
+  openGraph: { ...OG_BASE, title, description, url: path },
 };
 
 export default function AboutPage() {
