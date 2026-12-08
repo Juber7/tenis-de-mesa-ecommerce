@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
 import { CONTACT_NUMBER_DISPLAY } from "@/lib/contact";
 import { BUSINESS, LEGAL_PAGES } from "@/lib/site";
-import { ContactLink } from "@/components/contact-link";
+import { ContactLink } from "@/components/ui/contact-link";
 import { ConsentPreferencesButton } from "@/components/consent/consent-preferences-button";
 
 const icons = { Instagram, TikTok: Music2, Facebook } as const;

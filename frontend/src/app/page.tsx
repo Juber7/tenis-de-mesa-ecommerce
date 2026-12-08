@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Hero } from "@/components/hero";
+import { Hero } from "@/components/home/hero";
 import { CategoryArt } from "@/components/products/category-art";
-import { ContactLink } from "@/components/contact-link";
-import { JsonLd } from "@/components/json-ld";
-import { ComicCarousel, type ComicPanel } from "@/components/comic-carousel";
+import { ContactLink } from "@/components/ui/contact-link";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ComicCarousel, type ComicPanel } from "@/components/comic/comic-carousel";
 import { fetchProducts } from "@/lib/catalog";
 import { featuredByCategory } from "@/lib/product-filters";
 import { money } from "@/lib/utils";
-import { productCategories } from "@/lib/categories";
+import { productCategories } from "@/lib/product-categories";
 import { CONTACT_NUMBER } from "@/lib/contact";
 import { absoluteUrl, BUSINESS, SEARCH_TERMS } from "@/lib/site";
 

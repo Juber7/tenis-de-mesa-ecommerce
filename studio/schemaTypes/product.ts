@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { productCategories } from "./categories";
+import { productCategories } from "./product-categories";
 
 export const product = defineType({
   name: "product",

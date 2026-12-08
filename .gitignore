@@ -7,10 +7,6 @@ studio/.sanity/
 .env*
 !.env.example
 *.tsbuildinfo
-.impeccable-engine/
-.impeccable-engine-cache/
-.taste-skill/
-frontend/.taste-review/
 frontend/.open-next/
 frontend/.wrangler/
 frontend/.dev.vars*

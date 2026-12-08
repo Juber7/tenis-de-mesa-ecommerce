@@ -7,7 +7,7 @@ Tienda headless local construida con Next.js App Router, TypeScript estricto, Ta
 El cliente administra los productos en **https://tenis-de-mesa-leandro.sanity.studio**: crea, edita y elimina productos, cambia precios y fotos (la primera es la principal) y marca existencias. Los cambios aparecen en la tienda en uno o dos minutos, sin volver a publicarla.
 
 - Proyecto de Sanity: `3609i2j4`, conjunto de datos `production` (público de solo lectura; la tienda no necesita claves).
-- El código del panel está en `studio/`. El tipo de documento es `studio/schemaTypes/product.ts` y sus categorías deben coincidir con `frontend/src/lib/categories.ts`.
+- El código del panel está en `studio/`. El tipo de documento es `studio/schemaTypes/product.ts` y sus categorías deben coincidir con `frontend/src/lib/product-categories.ts` (en el panel: `studio/schemaTypes/product-categories.ts`).
 - Los precios se escriben en dólares con hasta dos decimales. Si se llena *Precio de oferta*, el producto aparece en ofertas con ese precio.
 - Para dar acceso a otra persona: sanity.io/manage → proyecto → *Members* → *Invite*.
 
@@ -19,7 +19,7 @@ npm run dev          # panel local en http://localhost:3333
 npm run deploy       # publica los cambios del panel
 ```
 
-Para abrir la tienda local usa **Iniciar tienda.cmd** o `npm run dev` desde esta carpeta.
+Para abrir la tienda local usa `npm run dev` desde esta carpeta.
 
 ## Iniciar
 
@@ -47,7 +47,7 @@ GOOGLE_SITE_VERIFICATION=   # opcional, Search Console
 
 `NEXT_PUBLIC_SITE_URL` se usa al compilar (URLs canónicas, sitemap, robots y Open Graph). Si no empieza por `https://`, `robots.txt` bloquea la indexación a propósito, para que las copias locales o de prueba no aparezcan en Google. Reinicia Next.js después de cambiar variables.
 
-**WhatsApp:** el número del comerciante (+505 8817 4072) está en un único lugar, `src/lib/contact.ts`, y lo usan el carrito, la ficha de producto, el footer, el contacto, las páginas legales y los reclamos. Los precios se cargan en dólares en Sanity y la tienda los muestra en córdobas con el tipo de cambio oficial del BCN del día (`src/lib/exchange-rate.ts`, servicio web del BCN, caché diaria y tasa de respaldo). El certificado del servicio del BCN no envía su intermedio: en local, `Iniciar tienda.cmd` activa `NODE_USE_SYSTEM_CA=1` para completarlo con el almacén de Windows. Las imágenes deben ser URLs públicas HTTP(S).
+**WhatsApp:** el número del comerciante (+505 8817 4072) está en un único lugar, `src/lib/contact.ts`, y lo usan el carrito, la ficha de producto, el footer, el contacto, las páginas legales y los reclamos. Los precios se cargan en dólares en Sanity y la tienda los muestra tal cual, en US$. Las imágenes deben ser URLs públicas HTTP(S).
 
 **Datos del comercio:** `src/lib/site.ts` (`BUSINESS`) guarda nombre, ciudad, redes, RUC, dirección, correo y horario. Los campos en `null` no se publican. Las páginas legales marcan en amarillo los datos que el comerciante debe confirmar; `npm run check:launch` los lista todos.
 
@@ -59,21 +59,24 @@ La tienda consulta desde el servidor la API pública de Sanity con GROQ; no se e
 frontend/
   src/
     app/
-      page.tsx
-      tienda/page.tsx
-      producto/[slug]/page.tsx
-      carrito/page.tsx
+      page.tsx          # home
+      (tienda)/         # tienda, producto/[slug], carrito
+      (info)/           # nosotros, contacto, legal/ (páginas legales y reclamos)
       api/checkout/route.ts
-      legal/            # páginas legales y reclamos
-      contacto/page.tsx
       sitemap.ts, robots.ts
       error.tsx
       not-found.tsx
     components/
-      layout/
+      layout/          # header, footer, navegación
+      home/            # hero, vitrina de categorías, riel lateral
+      comic/           # carrusel y efectos estilo cómic
       products/
       cart/
-      ui/
+      consent/         # banner y preferencias de cookies
+      legal/
+      seo/             # JSON-LD
+      ui/              # botones, selects, enlace de contacto
+    styles/            # CSS global, en el orden de layout.tsx
     lib/
       catalog.ts
       whatsapp.ts
@@ -87,10 +90,8 @@ studio/
   sanity.config.ts
   sanity.cli.ts
   schemaTypes/
-
-  tailwind.config.js
-  components.json
-  package.json
+docs/                  # despliegue Cloudflare e informe de auditoría
+scripts/dev.mjs        # arranca tienda + panel juntos
 ```
 
 ## Flujo de compra
@@ -109,7 +110,7 @@ Se limita el pedido a 50 productos distintos y hasta 99 unidades por línea, res
 
 ## Despliegue
 
-Ver [`frontend/DEPLOY-CLOUDFLARE.md`](frontend/DEPLOY-CLOUDFLARE.md) (Cloudflare Workers con OpenNext). Nada se publica sin ejecutar `npm run cf:deploy` con acceso a la cuenta.
+Ver [`docs/DEPLOY-CLOUDFLARE.md`](docs/DEPLOY-CLOUDFLARE.md) (Cloudflare Workers con OpenNext). Nada se publica sin ejecutar `npm run cf:deploy` con acceso a la cuenta.
 
 ## Verificación
 
@@ -128,7 +129,7 @@ Las pruebas cubren normalización, payload, cantidades, moneda, URLs, total, ver
 
 ## Diseño y recursos
 
-Paleta completa en `tailwind.config.js`. Las tipografías (Anton, Barlow Condensed, Barlow e Inter) se descargan al compilar con `next/font` y se sirven desde el propio sitio: el navegador del visitante no contacta a Google Fonts. Carrusel Motion con tres imágenes, controles, pausa y respeto a movimiento reducido; menú móvil con foco y cierre gestionados por Radix. 
+Paleta completa en `tailwind.config.js`. El CSS global vive en `src/styles/` (base, póster de la home, animación de botones, cómic, comercio, legal) y se importa desde `src/app/layout.tsx`; los route groups `(tienda)` e `(info)` solo ordenan carpetas y no cambian las URLs. Las tipografías (Anton, Barlow Condensed, Barlow e Inter) se descargan al compilar con `next/font` y se sirven desde el propio sitio: el navegador del visitante no contacta a Google Fonts. Carrusel Motion con tres imágenes, controles, pausa y respeto a movimiento reducido; menú móvil con foco y cierre gestionados por Radix. 
 
 Fotografías de ejemplo bajo licencia Unsplash:
 - Nicholas Ismael Martinez: https://unsplash.com/photos/LsmKRNXnyyA

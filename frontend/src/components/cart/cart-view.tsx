@@ -8,7 +8,7 @@ import { money } from "@/lib/utils";
 import type { CartItem } from "@/types/product";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Button } from "@/components/ui/button";
-import { ContactLink } from "@/components/contact-link";
+import { ContactLink } from "@/components/ui/contact-link";
 
 type Problem = { id: string; maxQuantity: number | null };
 type Verification = {

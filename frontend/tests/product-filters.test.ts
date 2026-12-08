@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { featuredByCategory, filterProducts, shopQuery } from "../src/lib/product-filters";
 import { testProducts } from "./fixtures";
-import { productCategories } from "../src/lib/categories";
+import { productCategories } from "../src/lib/product-categories";
 
 const ids = (query: Record<string, string>) =>
   filterProducts(testProducts, query).products.map((p) => p.id);

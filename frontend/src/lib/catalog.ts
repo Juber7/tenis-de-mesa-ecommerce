@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Product } from "@/types/product";
-import { productCategories } from "./categories";
+import { productCategories } from "./product-categories";
 import { filterProducts } from "./product-filters";
 
 const apiVersion = "2025-02-19";

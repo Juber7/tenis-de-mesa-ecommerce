@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { BUSINESS, LEGAL_PAGES, OG_BASE } from "@/lib/site";
 import { CONTACT_NUMBER_DISPLAY } from "@/lib/contact";
-import { ContactLink } from "@/components/contact-link";
+import { ContactLink } from "@/components/ui/contact-link";
 
 export function legalMetadata(path: string, title: string, description: string): Metadata {
   return {

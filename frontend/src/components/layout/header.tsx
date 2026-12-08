@@ -8,7 +8,7 @@ import { ShoppingBag, Menu, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useCart } from "@/store/cart";
 import { useCartHydrated } from "@/store/use-cart-hydrated";
 import { CONTACT_NUMBER, contactLink } from "@/lib/contact";
-import { productCategories } from "@/lib/categories";
+import { productCategories } from "@/lib/product-categories";
 import {
   Sheet,
   SheetTrigger,

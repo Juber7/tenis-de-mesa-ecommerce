@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SearchForm } from "@/components/products/search-form";
 import { FilterSelect } from "@/components/ui/filter-select";
-import { categorySearchName, productCategories } from "@/lib/categories";
+import { categorySearchName, productCategories } from "@/lib/product-categories";
 import { ProductCard } from "@/components/products/product-card";
 import { shopQuery, type ShopParams } from "@/lib/product-filters";
 import type { Product } from "@/types/product";

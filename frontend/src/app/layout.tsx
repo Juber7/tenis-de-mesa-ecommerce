@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Barlow, Barlow_Condensed, Inter } from "next/font/google";
-import "./globals.css";
-import "./home.css";
-import "./comic.css";
-import "./commerce.css";
-import "./legal.css";
+import "@/styles/globals.css";
+import "@/styles/home-poster.css";
+import "@/styles/press-animation.css";
+import "@/styles/home.css";
+import "@/styles/comic.css";
+import "@/styles/commerce.css";
+import "@/styles/legal.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { HomeSideRail } from "@/components/home-side-rail";
+import { HomeSideRail } from "@/components/home/home-side-rail";
 import { CookieConsent } from "@/components/consent/cookie-consent";
-import { PressNavigation } from "@/components/press-navigation";
-import { ComicJump } from "@/components/comic-jump";
+import { PressNavigation } from "@/components/layout/press-navigation";
+import { ComicJump } from "@/components/comic/comic-jump";
 import { OG_BASE, SEARCH_TERMS, SITE_URL } from "@/lib/site";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 

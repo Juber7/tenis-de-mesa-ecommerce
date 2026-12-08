@@ -109,7 +109,7 @@ Lo que ya funcionaba y no se reconstruyó: cálculo en centavos, filtros y pagin
 
 **Infraestructura**
 - `wrangler.jsonc`, `open-next.config.ts` (caché incremental en KV, compatible con el plan gratuito) y scripts `cf:build`, `cf:preview`, `cf:deploy` y `cf:typegen`.
-- Guía de despliegue en `frontend/DEPLOY-CLOUDFLARE.md`.
+- Guía de despliegue en `docs/DEPLOY-CLOUDFLARE.md`.
 - `npm run check:launch`: lista lo que falta para publicar.
 - Studio actualizado a Sanity 6.22.0 (versión menor); compila.
 
@@ -250,7 +250,7 @@ En todas las páginas, el SEO de Lighthouse solo falla en `is-crawlable`, por el
 4. Con la cuenta del cliente:
    - registrar `tenisdemesani.com` (implica pago);
    - activar la verificación en dos pasos;
-   - seguir `frontend/DEPLOY-CLOUDFLARE.md`: KV, Workers Builds, dominio propio, seguridad, límite de peticiones, DNSSEC y SPF/DMARC.
+   - seguir `docs/DEPLOY-CLOUDFLARE.md`: KV, Workers Builds, dominio propio, seguridad, límite de peticiones, DNSSEC y SPF/DMARC.
 5. En sanity.io/manage: revisar miembros y roles, confirmar que no hay tokens de API innecesarios y activar la verificación en dos pasos en el proveedor de acceso (Google o GitHub).
 6. Verificar Search Console y enviar el sitemap.
 7. Iniciar sesión en Cloudflare y Sanity en el navegador integrado si quieres que inspeccione esos paneles.

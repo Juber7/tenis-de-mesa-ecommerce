@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { fetchProducts } from "@/lib/catalog";
-import { productCategories } from "@/lib/categories";
+import { productCategories } from "@/lib/product-categories";
 import { absoluteUrl, LEGAL_PAGES, LEGAL_UPDATED_AT } from "@/lib/site";
 
 // Regenerated at most every hour so new Sanity products appear without a deploy.
